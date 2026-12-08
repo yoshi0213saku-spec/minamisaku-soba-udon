@@ -45,6 +45,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .spin img{width:100%;height:100%;object-fit:cover;display:block}
 .spin .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff}
 .spin .cap b{font:800 22px/1.2 "Shippori Mincho B1",serif;display:block}
+.spin .cap .ar,.pn h2 .ar{font:500 13px "Zen Maru Gothic",sans-serif;margin-left:8px;padding:1px 8px;border-radius:10px;vertical-align:middle;white-space:nowrap}
+.spin .cap .ar{background:rgba(255,255,255,.22);color:#fff}.pn h2 .ar{background:var(--line);color:var(--sub)}
 .spin .cap small{font-size:14px;opacity:.9}
 .spin .act{display:flex;gap:8px;padding:12px}
 .btn{flex:1;min-height:48px;border-radius:12px;border:0;background:var(--shu);color:#fff;font-weight:700;font-size:16px;padding:0 12px}
@@ -233,7 +235,7 @@ function stamps(){
 function open(i){
   const s=S[i],t=today(s);
   $("pn").innerHTML=`<div class="hero"><img src="${s.img}" alt="${esc(s.d)}"><button class="x" id="cx" type="button" aria-label="閉じる">×</button></div>
-  <div class="bd"><h2 id="dName">${esc(s.n)}</h2>${s.sub?`<div style="color:var(--sub);font-size:14px">${esc(s.sub)}</div>`:""}
+  <div class="bd"><h2 id="dName">${esc(s.n)}<span class="ar">${esc(s.a)}</span></h2>${s.sub?`<div style="color:var(--sub);font-size:14px">${esc(s.sub)}</div>`:""}
   <div class="cp">${esc(s.cp)}</div>
   <div class="main"><span>${esc(s.d)}</span><b>${yen(s.p)}</b></div>
   <p class="ds">${esc(s.ds)}</p>
@@ -267,7 +269,7 @@ $("rGo").onclick=()=>{
   document.querySelector(".spin").classList.add("spinning");
   const tick=()=>{
     const s=k<steps?pool[Math.floor(Math.random()*pool.length)]:final;
-    $("rImg").src=s.img;$("rName").textContent=s.n;$("rDish").textContent=`${s.d}　${yen(s.p)}`;
+    $("rImg").src=s.img;$("rName").innerHTML=`${esc(s.n)}<span class="ar">${esc(s.a)}</span>`;$("rDish").textContent=`${s.d}　${yen(s.p)}`;
     if(k++<steps){timer=setTimeout(tick,40+k*k*1.2)}else{
       document.querySelector(".spin").classList.remove("spinning");pick=final;$("rGo").disabled=false;$("rOpen").disabled=false;$("rGo").textContent="もう一回"}
   };tick();
